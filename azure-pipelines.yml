@@ -103,3 +103,49 @@ stages:
               # ---  Apply the saved plan file ---
               commandOptions: 'tfplan'
               environmentServiceNameAzureRM: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'
+
+#----------------------------------------------------------------
+# STAGE 4: DESTROY (MANUAL APPROVAL)
+#----------------------------------------------------------------
+- stage: Destroy
+  displayName: 'Destroy'
+  dependsOn: [] 
+  jobs:
+  - deployment: Terraform_Destroy
+    displayName: 'Terraform Destroy'
+    # Destroy' environment for a separate approval
+    environment: 'Destroy-Environment' 
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          # 1. Checkout the code
+          - checkout: self
+          
+          # 2. Install Terraform
+          - task: TerraformInstaller@1
+            displayName: 'Install Terraform'
+            inputs:
+              terraformVersion: 'latest'
+
+          # 3. Initialize Terraform
+          - task: TerraformTaskV4@4
+            displayName: 'Terraform init'
+            inputs:
+              provider: 'azurerm'
+              command: 'init'
+              backendServiceArm: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'
+              backendAzureRmResourceGroupName: 'resourcegroup-terraform-backend'
+              backendAzureRmStorageAccountName: 'terraformsabackendct'
+              backendAzureRmContainerName: 'tfstate-container'
+              backendAzureRmKey: 'terraform.tfstate' 
+
+          # 4. Run Destroy
+          # This will only run after you manually approve it.
+          - task: TerraformTaskV4@4
+            displayName: 'Terraform destroy'
+            inputs:
+              provider: 'azurerm'
+              command: 'destroy'
+              commandOptions: '-auto-approve'
+              environmentServiceNameAzureRM: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'              
