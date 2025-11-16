@@ -1,0 +1,12 @@
+# Ignore Terraform state files
+*.tfstate
+*.tfstate.backup
+
+# Ignore .tfvars files which contain secrets
+*.tfvars
+
+# Ignore provider lock files
+.terraform.lock.hcl
+
+# Ignore Terraform working directory
+.terraform/
