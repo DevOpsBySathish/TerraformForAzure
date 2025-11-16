@@ -1,5 +1,5 @@
 trigger:
-- Voteapp-infra
+- Terraform
 
 pool:
   vmImage: 'ubuntu-latest'
