@@ -1,27 +1,27 @@
 resource "azurerm_resource_group" "rg" {
-  name     = var.resource_group_name
-  location = var.location
+  name     = var.RESOURCE_GROUP_NAME
+  location = var.LOCATION
 }
 
 module "acr" {
   source              = "./modules/acr"
-  acr_name            = var.acr_name
-  resource_group_name = azurerm_resource_group.rg.name
-  location            = var.location
-  sku                 = var.sku
-  admin_enabled       = var.admin_enabled
+  ACR_NAME            = var.ACR_NAME
+  RESOURCE_GROUP_NAME = azurerm_resource_group.rg.name
+  LOCATION            = var.LOCATION
+  SKU                 = var.SKU
+  ADMIN_ENABLED       = var.ADMIN_ENABLED
 }
 
 
 module "aks" {
   source              = "./modules/aks"
-  aks_name            = var.aks_name
-  resource_group_name = azurerm_resource_group.rg.name
-  location            = var.location
-  dns_prefix          = var.dns_prefix
+  AKS_NAME            = var.AKS_NAME
+  RESOURCE_GROUP_NAME = azurerm_resource_group.rg.name
+  LOCATION            = var.LOCATION
+  DNS_PREFIX          = var.DNS_PREFIX
 
-  node_count = var.node_count
-  vm_size    = var.vm_size
+  NODE_COUNT = var.NODE_COUNT
+  VM_SIZE    = var.VM_SIZE
 
-  acr_id = module.acr.id
+  ACR_ID = module.acr.id
 }

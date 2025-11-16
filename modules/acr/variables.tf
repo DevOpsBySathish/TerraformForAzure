@@ -1,24 +1,24 @@
-variable "acr_name" {
+variable "ACR_NAME" {
     type = string
     description = "Name of the ACR"
 }
 
-variable "resource_group_name" {
+variable "RESOURCE_GROUP_NAME" {
     type = string
     description = "Name of the resource group"
 }
 
-variable "location" {
+variable "LOCATION" {
     type = string
     description = "Name of the Location"
 }
 
-variable "sku" {
+variable "SKU" {
     type = string
     default = "Standard"
 }
 
-variable "admin_enabled" {
+variable "ADMIN_ENABLED" {
     type = bool
     default = false
 }

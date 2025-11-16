@@ -1,9 +1,9 @@
 resource "azurerm_container_registry" "acrdemo" {
-    name = var.acr_name
-    resource_group_name = var.resource_group_name
-    location = var.location
-    sku = var.sku
-    admin_enabled = var.admin_enabled
+    name = var.ACR_NAME
+    resource_group_name = var.RESOURCE_GROUP_NAME
+    location = var.LOCATION
+    sku = var.SKU
+    admin_enabled = var.ADMIN_ENABLED
 
     tags = {
         envirnoment = "Development"
