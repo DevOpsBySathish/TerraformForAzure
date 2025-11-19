@@ -2,6 +2,11 @@
 
 This repository contains Terraform code to deploy an Azure Container Registry (ACR) and an Azure Kubernetes Service (AKS) cluster.
 
+# Azure Architecture 
+
+<img width="2443" height="1021" alt="Screenshot 2025-11-17 at 1 17 37 PM" src="https://github.com/user-attachments/assets/96c2e0b3-1bc7-4ba6-b62f-b36d4ad78666" />
+
+
 ## Prerequisites
 
 - [Terraform](https://www.terraform.io/downloads.html) installed.
