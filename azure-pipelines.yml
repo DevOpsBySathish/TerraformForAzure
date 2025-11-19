@@ -1,3 +1,6 @@
+# Azure DevOps pipline from @Sathish Chandrasekar <sathishc7299@gmail.com>
+# Build a Production Grade Azure Infrastructure using Terraform with me
+
 trigger:
 - Terraform
 
@@ -6,7 +9,7 @@ pool:
 
 # 'Terraform-Vars' Variable Group 
 variables:
-- group: 'Terraform-Vars' 
+- group: 'Terraform-Vars'  # Use Azure DevOps's Library to manage sensitive variables
 
 stages:
 #----------------------------------------------------------------
@@ -28,7 +31,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'
+        backendServiceArm: 'Service-Connection-Name'  # Replace with your Azure RM service connection name
         backendAzureRmResourceGroupName: 'resourcegroup-terraform-backend'
         backendAzureRmStorageAccountName: 'terraformsabackendct'
         backendAzureRmContainerName: 'tfstate-container'
@@ -45,7 +48,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'plan'
-        environmentServiceNameAzureRM: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'
+        environmentServiceNameAzureRM: 'Service-Connection-Name'  # Replace with your Azure RM service connection name
         # --- Saving the plan ---
         commandOptions: '-out=tfplan'
 
@@ -89,7 +92,7 @@ stages:
             inputs:
               provider: 'azurerm'
               command: 'init'
-              backendServiceArm: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'
+              backendServiceArm: 'Service-Connection-Name'  # Replace with your Azure RM service connection name
               backendAzureRmResourceGroupName: 'resourcegroup-terraform-backend'
               backendAzureRmStorageAccountName: 'terraformsabackendct'
               backendAzureRmContainerName: 'tfstate-container'
@@ -102,7 +105,7 @@ stages:
               command: 'apply'
               # ---  Apply the saved plan file ---
               commandOptions: 'tfplan'
-              environmentServiceNameAzureRM: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'
+              environmentServiceNameAzureRM: 'Service-Connection-Name'  # Replace with your Azure RM service connection name
 
 #----------------------------------------------------------------
 # STAGE 4: DESTROY (MANUAL APPROVAL)
@@ -134,7 +137,7 @@ stages:
             inputs:
               provider: 'azurerm'
               command: 'init'
-              backendServiceArm: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'
+              backendServiceArm: 'Service-Connection-Name'  # Replace with your Azure RM service connection name
               backendAzureRmResourceGroupName: 'resourcegroup-terraform-backend'
               backendAzureRmStorageAccountName: 'terraformsabackendct'
               backendAzureRmContainerName: 'tfstate-container'
@@ -148,4 +151,4 @@ stages:
               provider: 'azurerm'
               command: 'destroy'
               commandOptions: '-auto-approve'
-              environmentServiceNameAzureRM: 'Charles-Technologies(1100e583-52d2-48b5-ab00-22b32f9f5cf6)'              
+              environmentServiceNameAzureRM: 'Service-Connection-Name'  # Replace with your Azure RM service connection name              
